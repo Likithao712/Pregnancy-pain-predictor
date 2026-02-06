@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pregnancy Pain Detector</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      text-align: center;
+      color: #c2185b;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 15px;
+      display: block;
+      color: #444;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #c2185b;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ad1457;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    .safe {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .warning {
+      background: #fff8e1;
+      color: #f9a825;
+    }
+
+    .danger {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Pregnancy Pain Detector</h1>
+    <p class="subtitle">Basic screening tool (Not a medical diagnosis)</p>
+
+    <label>Type of Pain</label>
+    <select id="painType">
+      <option value="">-- Select --</option>
+      <option value="abdominal">Lower Abdominal Pain</option>
+      <option value="back">Lower Back Pain</option>
+      <option value="pelvic">Pelvic Pain</option>
+      <option value="cramps">Severe Cramps</option>
+    </select>
+
+    <label>Pain Intensity (0 – 10)</label>
+    <input type="number" id="painLevel" min="0" max="10">
+
+    <label>Pain Duration</label>
+    <select id="duration">
+      <option value="">-- Select --</option>
+      <option value="short">Less than 30 minutes</option>
+      <option value="medium">30 minutes – 2 hours</option>
+      <option value="long">More than 2 hours</option>
+    </select>
+
+    <button onclick="detectPain()">Check Condition</button>
+
+    <div id="result" class="result"></div>
+
+    <footer>
+      Always consult a qualified doctor for pregnancy pain.
+    </footer>
+  </div>
+
+  <script>
+    function detectPain() {
+      const painType = document.getElementById("painType").value;
+      const painLevel = parseInt(document.getElementById("painLevel").value);
+      const duration = document.getElementById("duration").value;
+      const result = document.getElementById("result");
+
+      if (!painType || isNaN(painLevel) || !duration) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      result.style.display = "block";
+      result.className = "result";
+
+      if (painLevel <= 3 && duration === "short") {
+        result.classList.add("safe");
+        result.innerHTML =
+          "✅ Mild pain detected. This is usually normal during pregnancy. Rest and stay hydrated.";
+      } 
+      else if (painLevel <= 6 || duration === "medium") {
+        result.classList.add("warning");
+        result.innerHTML =
+          "⚠️ Moderate pain detected. Monitor symptoms and consult a doctor if pain increases.";
+      } 
+      else {
+        result.classList.add("danger");
+        result.innerHTML =
+          "🚨 Severe or prolonged pain detected. Please seek medical attention immediately.";
+      }
+    }
+  </script>
+
+</body>
+</html>

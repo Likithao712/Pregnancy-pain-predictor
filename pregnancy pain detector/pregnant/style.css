@@ -1,0 +1,107 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Page Background */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+/* Main Card */
+.card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Headings */
+.card h1 {
+  text-align: center;
+  color: #c2185b;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Form Labels */
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #444;
+  font-size: 0.9rem;
+}
+
+/* Inputs */
+select,
+input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #c2185b;
+}
+
+/* Info Box */
+.info-box {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #e3f2fd;
+  color: #0d47a1;
+  font-size: 0.9rem;
+}
+
+/* Warning Box */
+.warning-box {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #ffebee;
+  color: #b71c1c;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+  .card {
+    padding: 18px;
+  }
+
+  .card h1 {
+    font-size: 1.3rem;
+  }
+}
